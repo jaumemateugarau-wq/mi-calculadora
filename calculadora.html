@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Científica</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #1e1e1e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: white;
+    }
+
+    .calculadora {
+        background: #2d2d2d;
+        padding: 20px;
+        border-radius: 15px;
+        width: 320px;
+    }
+
+    #pantalla {
+        width: 100%;
+        height: 60px;
+        font-size: 24px;
+        margin-bottom: 10px;
+        text-align: right;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        background: black;
+        color: lime;
+    }
+
+    .botones {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+    }
+
+    button {
+        padding: 15px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #444;
+        color: white;
+    }
+
+    button:hover {
+        background: #666;
+    }
+
+    .igual {
+        background: orange;
+        color: black;
+    }
+
+    .igual:hover {
+        background: gold;
+    }
+</style>
+</head>
+<body>
+
+<div class="calculadora">
+    <input type="text" id="pantalla" disabled>
+
+    <div class="botones">
+        <button onclick="limpiar()">C</button>
+        <button onclick="borrar()">DEL</button>
+        <button onclick="agregar('(')">(</button>
+        <button onclick="agregar(')')">)</button>
+        <button onclick="agregar('/')">/</button>
+
+        <button onclick="agregar('7')">7</button>
+        <button onclick="agregar('8')">8</button>
+        <button onclick="agregar('9')">9</button>
+        <button onclick="agregar('*')">*</button>
+        <button onclick="raiz()">√</button>
+
+        <button onclick="agregar('4')">4</button>
+        <button onclick="agregar('5')">5</button>
+        <button onclick="agregar('6')">6</button>
+        <button onclick="agregar('-')">-</button>
+        <button onclick="potencia()">x²</button>
+
+        <button onclick="agregar('1')">1</button>
+        <button onclick="agregar('2')">2</button>
+        <button onclick="agregar('3')">3</button>
+        <button onclick="agregar('+')">+</button>
+        <button onclick="log()">log</button>
+
+        <button onclick="agregar('0')">0</button>
+        <button onclick="agregar('.')">.</button>
+        <button onclick="sin()">sin</button>
+        <button onclick="cos()">cos</button>
+        <button class="igual" onclick="calcular()">=</button>
+    </div>
+</div>
+
+<script>
+    let pantalla = document.getElementById("pantalla");
+
+    function agregar(valor) {
+        pantalla.value += valor;
+    }
+
+    function limpiar() {
+        pantalla.value = "";
+    }
+
+    function borrar() {
+        pantalla.value = pantalla.value.slice(0, -1);
+    }
+
+    function calcular() {
+        try {
+            pantalla.value = eval(pantalla.value);
+        } catch {
+            pantalla.value = "Error";
+        }
+    }
+
+    function raiz() {
+        pantalla.value = Math.sqrt(eval(pantalla.value));
+    }
+
+    function potencia() {
+        pantalla.value = Math.pow(eval(pantalla.value), 2);
+    }
+
+    function sin() {
+        pantalla.value = Math.sin(eval(pantalla.value));
+    }
+
+    function cos() {
+        pantalla.value = Math.cos(eval(pantalla.value));
+    }
+
+    function log() {
+        pantalla.value = Math.log10(eval(pantalla.value));
+    }
+</script>
+
+</body>
+</html>
